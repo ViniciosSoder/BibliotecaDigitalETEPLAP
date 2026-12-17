@@ -1,0 +1,172 @@
+/* ==========================================================================
+   Estilo "software de desenvolvimento dos anos 2000" — inspirado na janela
+   do Valve Hammer Editor e na interface do Steam da época do Half-Life 2.
+   Paleta: verde-oliva escuro por fora, painéis cinza clássico por dentro,
+   bordas "em relevo" (bevel), como janelas do Windows 98/2000.
+   ========================================================================== */
+
+:root {
+    --verde-oliva-escuro: #3b4631;
+    --verde-oliva: #4c5a3e;
+    --cinza-painel: #d4d0c8;
+    --cinza-escuro: #808080;
+    --texto-escuro: #1c1c1c;
+    --titulo-opaco: #8b8b7a;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 2rem;
+    background: var(--verde-oliva-escuro);
+    font-family: Tahoma, "MS Sans Serif", Verdana, sans-serif;
+    font-size: 13px;
+    color: var(--texto-escuro);
+}
+
+/* A "janela" principal do programa */
+.janela {
+    max-width: 760px;
+    margin: 0 auto;
+    background: var(--verde-oliva);
+    border: 2px solid #1f2619;
+    box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.4);
+}
+
+/* Barra de título escura, como a barra de uma janela antiga */
+.barra-titulo {
+    background: linear-gradient(to bottom, #2b3322, #1b2015);
+    color: #e8e8d8;
+    padding: 0.4rem 0.7rem;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    border-bottom: 2px solid #1f2619;
+}
+
+.conteudo {
+    padding: 1rem;
+}
+
+/* Painéis internos (fieldset) lembrando os quadros cinza do Hammer */
+.painel {
+    background: var(--cinza-painel);
+    border: 2px solid #6e6e5e;
+    border-top-color: #efefe4;   /* luz vindo de cima-esquerda */
+    border-left-color: #efefe4;
+    border-bottom-color: #5a5a4a; /* sombra embaixo-direita */
+    border-right-color: #5a5a4a;
+    margin-bottom: 1rem;
+    padding: 0.8rem;
+}
+
+.painel legend {
+    background: var(--verde-oliva-escuro);
+    color: #e8e8d8;
+    padding: 0.1rem 0.6rem;
+    font-weight: bold;
+    border: 1px solid #1f2619;
+}
+
+/* Formulário de adicionar livro, em linha */
+.form-linha {
+    display: flex;
+    align-items: end;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.form-linha label,
+.form-emprestar {
+    display: flex;
+    flex-direction: column;
+    font-size: 12px;
+    gap: 0.2rem;
+}
+
+.form-emprestar {
+    flex-direction: row;
+    align-items: center;
+}
+
+input[type="text"] {
+    padding: 0.3rem;
+    border: 2px inset #9a9a88;
+    background: #f5f4ee;
+    font-family: inherit;
+    font-size: 12px;
+}
+
+/* Botões no estilo "clássico" de Windows: relevo pra fora, afunda ao clicar */
+button {
+    font-family: inherit;
+    font-size: 12px;
+    padding: 0.35rem 0.8rem;
+    background: var(--cinza-painel);
+    border: 2px outset #efefe4;
+    cursor: pointer;
+}
+
+button:active {
+    border-style: inset;
+}
+
+.botao-remover {
+    background: #c9a79a;
+}
+
+/* ---- Lista de livros ---- */
+
+.vazio {
+    font-style: italic;
+    color: #555;
+}
+
+.linha-livro {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.6rem 0.2rem;
+    border-bottom: 1px solid #a8a594;
+    flex-wrap: wrap;
+}
+
+.linha-livro:last-child {
+    border-bottom: none;
+}
+
+.info-livro {
+    flex: 1 1 auto;
+}
+
+.titulo {
+    font-weight: bold;
+}
+
+/* O efeito pedido: título "apagado" quando o livro está emprestado */
+.titulo-opaco {
+    opacity: 0.45;
+    text-decoration: line-through;
+    color: var(--titulo-opaco);
+}
+
+.autor {
+    color: #444;
+    font-size: 12px;
+}
+
+.emprestado-para {
+    font-size: 12px;
+    color: #5a3a2a;
+    margin-top: 0.2rem;
+}
+
+.acoes-livro {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    flex-wrap: wrap;
+}
